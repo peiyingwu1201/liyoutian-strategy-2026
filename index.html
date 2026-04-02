@@ -1,0 +1,1589 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LIYOUTIAN｜4–5月品牌策略 v3</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+/* ─── Brand Tokens ──────────────────────────────── */
+:root {
+  --terra:   #E54426;
+  --indigo:  #002A3A;
+  --cream:   #F6F3ED;
+  --gold:    #D3A358;
+  --berry:   #9E3622;
+  --white:   #FEF9F4;
+  --rule:    #DDD5C4;
+  --muted:   #7A6E62;
+  --rail-w:  220px;
+}
+
+/* ─── Reset ─────────────────────────────────────── */
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+html, body {
+  width:100%; height:100%;
+  overflow:hidden;
+  background:#1a0f08;
+  font-family:'Noto Sans TC', sans-serif;
+  color:var(--indigo);
+}
+
+/* ─── Slide System ──────────────────────────────── */
+.deck { position:relative; width:100%; height:100vh; }
+
+.slide {
+  position:absolute; inset:0;
+  display:flex;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .4s cubic-bezier(.4,0,.2,1);
+  overflow:hidden;
+}
+.slide.active {
+  opacity:1;
+  pointer-events:all;
+}
+.slide.active .content-area {
+  animation:fadeUp .5s cubic-bezier(.22,1,.36,1) both;
+  animation-delay:.08s;
+}
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(16px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+
+/* ─── Left Rail ─────────────────────────────────── */
+.rail {
+  width:var(--rail-w);
+  flex-shrink:0;
+  background:var(--terra);
+  display:flex;
+  flex-direction:column;
+  padding:36px 28px;
+  position:relative;
+  overflow:hidden;
+}
+
+.rail-dots {
+  font-size:11px;
+  letter-spacing:5px;
+  color:rgba(255,249,244,.45);
+  margin-bottom:auto;
+}
+
+.rail-section {
+  font-family:'Space Grotesk', sans-serif;
+  font-size:11px;
+  font-weight:500;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:rgba(255,249,244,.6);
+  line-height:1.6;
+  margin-bottom:16px;
+  writing-mode:vertical-rl;
+  text-orientation:mixed;
+  transform:rotate(180deg);
+  align-self:flex-start;
+}
+
+.rail-brand {
+  font-family:'Space Grotesk', sans-serif;
+  font-size:14px;
+  font-weight:700;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:rgba(255,249,244,.9);
+  writing-mode:vertical-rl;
+  text-orientation:mixed;
+  transform:rotate(180deg);
+}
+
+.rail-num {
+  position:absolute;
+  bottom:28px;
+  right:18px;
+  font-family:'Space Grotesk', sans-serif;
+  font-size:12px;
+  font-weight:500;
+  color:rgba(255,249,244,.35);
+  letter-spacing:.1em;
+}
+
+/* Rail deco circle */
+.rail::after {
+  content:'';
+  position:absolute;
+  bottom:-60px; left:-60px;
+  width:160px; height:160px;
+  border:1px solid rgba(255,249,244,.1);
+  border-radius:50%;
+  pointer-events:none;
+}
+
+/* ─── Content Area ──────────────────────────────── */
+.content-area {
+  flex:1;
+  background:var(--cream);
+  display:flex;
+  flex-direction:column;
+  padding:44px 56px 36px 52px;
+  overflow:hidden;
+}
+
+.slide-label {
+  font-family:'Space Grotesk', sans-serif;
+  font-size:12px;
+  font-weight:600;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  color:var(--terra);
+  margin-bottom:8px;
+}
+
+.slide-title {
+  font-family:'Space Grotesk', sans-serif;
+  font-size:clamp(26px, 3.2vw, 40px);
+  font-weight:700;
+  line-height:1.15;
+  color:var(--indigo);
+  margin-bottom:24px;
+  letter-spacing:-.01em;
+}
+
+.slide-title span { color:var(--terra); }
+
+.rule { height:1px; background:var(--rule); margin-bottom:28px; }
+
+/* ─── Typography ────────────────────────────────── */
+h3 {
+  font-family:'Space Grotesk', sans-serif;
+  font-size:11px;
+  font-weight:600;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--muted);
+  margin-bottom:12px;
+  margin-top:22px;
+}
+h3:first-child { margin-top:0; }
+
+p, li { font-size:15px; line-height:1.8; color:var(--indigo); font-weight:300; }
+
+/* ─── Tables ─────────────────────────────────────── */
+table { width:100%; border-collapse:collapse; font-size:14px; }
+
+thead tr { border-bottom:1.5px solid var(--indigo); }
+th {
+  font-family:'Space Grotesk', sans-serif;
+  font-size:11px; font-weight:600;
+  letter-spacing:.14em; text-transform:uppercase;
+  color:var(--muted);
+  padding:8px 12px 8px 0; text-align:left;
+}
+td {
+  padding:11px 12px 11px 0;
+  border-bottom:1px solid var(--rule);
+  vertical-align:top;
+  line-height:1.65;
+  font-weight:300;
+  font-size:14px;
+}
+td:first-child { font-weight:500; color:var(--indigo); }
+tr:last-child td { border-bottom:none; }
+
+/* Number cells */
+.n {
+  font-family:'Space Grotesk', sans-serif;
+  font-size:18px; font-weight:700;
+  color:var(--terra);
+}
+
+/* ─── Callout ─────────────────────────────────── */
+.callout {
+  border-left:2px solid var(--terra);
+  padding:13px 18px;
+  background:rgba(229,68,38,.06);
+  font-size:14px; line-height:1.75;
+  color:var(--indigo); margin:14px 0;
+}
+.callout strong { color:var(--terra); font-weight:500; }
+
+/* ─── Stat Boxes ─────────────────────────────── */
+.stat-row { display:flex; gap:16px; margin-bottom:24px; }
+.stat-box {
+  flex:1; padding:18px 20px;
+  background:var(--white);
+  border-top:2px solid var(--rule);
+}
+.stat-box.accent { border-top-color:var(--terra); }
+.stat-box .lbl {
+  font-family:'Space Grotesk', sans-serif;
+  font-size:11px; font-weight:600;
+  letter-spacing:.18em; text-transform:uppercase;
+  color:var(--muted); margin-bottom:8px;
+}
+.stat-box .val {
+  font-family:'Space Grotesk', sans-serif;
+  font-size:clamp(26px, 3vw, 36px); font-weight:700;
+  color:var(--indigo); line-height:1;
+}
+.stat-box.accent .val { color:var(--terra); }
+.stat-box .sub {
+  font-size:13px; color:var(--muted);
+  margin-top:6px;
+}
+
+/* ─── Two / Three Col ─────────────────────────── */
+.two-col {
+  display:grid; grid-template-columns:1fr 1fr;
+  gap:44px; flex:1; overflow:hidden;
+}
+.three-col {
+  display:grid; grid-template-columns:1fr 1fr 1fr;
+  gap:24px; flex:1;
+}
+
+/* ─── Scrollable ──────────────────────────────── */
+.scroll { overflow-y:auto; flex:1; scrollbar-width:none; }
+.scroll::-webkit-scrollbar { display:none; }
+
+/* ─── Block List ──────────────────────────────── */
+.blist { list-style:none; }
+.blist li {
+  padding:10px 0 10px 16px;
+  border-bottom:1px solid var(--rule);
+  font-size:14px; line-height:1.75;
+  position:relative;
+}
+.blist li::before {
+  content:'';
+  position:absolute; left:0; top:20px;
+  width:4px; height:1px;
+  background:var(--terra);
+}
+.blist li:last-child { border-bottom:none; }
+
+/* ─── Budget Rows ─────────────────────────────── */
+.brow {
+  display:flex; align-items:baseline;
+  gap:12px; padding:11px 0;
+  border-bottom:1px solid var(--rule);
+}
+.brow:last-child { border-bottom:2px solid var(--indigo); }
+.brow .blbl { flex:1; font-size:14px; }
+.brow .bamt {
+  font-family:'Space Grotesk', sans-serif;
+  font-size:18px; font-weight:700;
+  color:var(--indigo); text-align:right;
+  min-width:72px;
+}
+.brow .bnote { font-size:12px; color:var(--muted); min-width:80px; text-align:right; }
+.sdot { width:6px; height:6px; border-radius:50%; flex-shrink:0; }
+.s-ok   { background:var(--gold); }
+.s-warn { background:var(--terra); }
+.s-pend { background:var(--muted); opacity:.5; }
+
+/* ─── Timeline ────────────────────────────────── */
+.tl-row {
+  display:grid;
+  grid-template-columns:48px 90px 1fr 160px;
+  gap:0; border-bottom:1px solid var(--rule);
+  padding:12px 0; align-items:start;
+}
+.tl-wk {
+  font-family:'Space Grotesk', sans-serif;
+  font-size:16px; font-weight:700; color:var(--terra);
+}
+.tl-dt { font-size:13px; color:var(--muted); padding-top:2px; }
+.tl-tasks { font-size:14px; line-height:1.85; color:var(--indigo); font-weight:300; }
+.tl-node { font-size:13px; color:var(--indigo); font-weight:500; text-align:right; line-height:1.7; }
+.tl-hdr > div {
+  font-family:'Space Grotesk', sans-serif;
+  font-size:11px; font-weight:600; letter-spacing:.15em;
+  text-transform:uppercase; color:var(--muted);
+  padding-bottom:9px;
+}
+
+/* ─── Flywheel ────────────────────────────────── */
+.fw-wrap { display:flex; gap:40px; flex:1; align-items:center; overflow:hidden; }
+.fw-svg-area { width:200px; flex-shrink:0; }
+.fw-list { flex:1; overflow-y:auto; scrollbar-width:none; }
+.fw-list::-webkit-scrollbar { display:none; }
+.fw-step { display:flex; gap:14px; margin-bottom:16px; align-items:flex-start; }
+.fw-badge {
+  width:30px; height:30px; border-radius:50%;
+  background:var(--indigo); color:var(--white);
+  font-family:'Space Grotesk', sans-serif;
+  font-size:13px; font-weight:700;
+  display:flex; align-items:center; justify-content:center;
+  flex-shrink:0; margin-top:1px;
+}
+.fw-badge.terra { background:var(--terra); }
+.fw-ttl { font-size:15px; font-weight:500; color:var(--indigo); margin-bottom:4px; }
+.fw-desc { font-size:13px; color:var(--muted); line-height:1.7; font-weight:300; }
+
+/* ─── Stage Blocks ────────────────────────────── */
+.sblocks { display:flex; flex-direction:column; gap:10px; }
+.sblock {
+  padding:14px 16px;
+  background:var(--white);
+  border-left:2px solid var(--rule);
+}
+.sblock.active-line { border-left-color:var(--terra); }
+.sblock .slbl {
+  font-family:'Space Grotesk', sans-serif;
+  font-size:11px; font-weight:600; letter-spacing:.14em;
+  text-transform:uppercase; color:var(--terra);
+  margin-bottom:6px;
+}
+.sblock .sdesc { font-size:14px; line-height:1.75; color:var(--indigo); font-weight:300; }
+
+/* ─── KOC Card ────────────────────────────────── */
+.koc-card {
+  padding:14px 16px;
+  background:var(--white);
+  margin-bottom:10px;
+}
+.koc-card:last-child { margin-bottom:0; background:var(--indigo); }
+.koc-card.dark { background:var(--indigo); }
+.koc-lbl {
+  font-family:'Space Grotesk', sans-serif;
+  font-size:11px; font-weight:600; letter-spacing:.16em;
+  text-transform:uppercase; color:var(--muted);
+  margin-bottom:6px;
+}
+.koc-card.dark .koc-lbl { color:rgba(254,249,244,.45); }
+.koc-product {
+  font-family:'Space Grotesk', sans-serif;
+  font-size:20px; font-weight:700;
+  color:var(--indigo); margin-bottom:8px;
+}
+.koc-card.dark .koc-product { color:var(--white); }
+.koc-body { font-size:14px; line-height:1.75; color:var(--muted); font-weight:300; }
+.koc-card.dark .koc-body { color:rgba(254,249,244,.6); }
+
+/* ─── Loop Items ──────────────────────────────── */
+.loop { display:flex; flex-direction:column; }
+.loop-item {
+  display:flex; gap:12px; align-items:flex-start;
+  padding:10px 0; border-bottom:1px solid var(--rule);
+}
+.loop-arr { color:var(--terra); font-size:14px; flex-shrink:0; padding-top:3px; font-family:'Space Grotesk',sans-serif; }
+.loop-txt { font-size:14px; line-height:1.75; }
+
+/* ─── Check Table ─────────────────────────────── */
+.ctable { list-style:none; }
+.ctable li {
+  display:grid;
+  grid-template-columns:1fr 1fr 1fr;
+  gap:10px;
+  padding:10px 0; border-bottom:1px solid var(--rule);
+  font-size:13px; line-height:1.7;
+}
+.ctable li.hdr {
+  font-family:'Space Grotesk', sans-serif;
+  font-size:11px; font-weight:600; letter-spacing:.13em;
+  text-transform:uppercase; color:var(--muted);
+  border-bottom:1.5px solid var(--indigo);
+  padding-bottom:8px;
+}
+.ctable li:last-child { border-bottom:none; }
+
+/* ─── Risk Table ──────────────────────────────── */
+.risk-row {
+  display:grid; grid-template-columns:180px 1fr 200px;
+  gap:14px; padding:10px 0;
+  border-bottom:1px solid var(--rule);
+  font-size:13px; line-height:1.65;
+}
+.risk-lbl { font-weight:500; color:var(--indigo); }
+.risk-effect { color:var(--muted); font-weight:300; }
+
+/* ─── FOMO List ───────────────────────────────── */
+.fomo-list { list-style:none; }
+.fomo-list li {
+  padding:10px 12px;
+  font-size:14px; line-height:1.75; color:var(--indigo);
+  font-weight:300; border-bottom:1px solid var(--rule);
+  font-style:italic;
+}
+.fomo-list li:last-child { border-bottom:none; }
+
+/* ─── Metric Card ─────────────────────────────── */
+.m-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; flex:1; }
+.m-card { padding:16px 18px; background:var(--white); }
+.m-card .ml {
+  font-family:'Space Grotesk', sans-serif;
+  font-size:11px; font-weight:600; letter-spacing:.15em;
+  text-transform:uppercase; color:var(--muted); margin-bottom:6px;
+}
+.m-card .mv {
+  font-family:'Space Grotesk', sans-serif;
+  font-size:20px; font-weight:700; color:var(--indigo);
+}
+.m-card .mw { font-size:13px; color:var(--terra); margin-top:4px; font-weight:400; }
+.m-card .mh { font-size:13px; color:var(--muted); margin-top:3px; }
+
+/* ─── Navigation ──────────────────────────────── */
+#nav {
+  position:fixed; bottom:20px; left:50%;
+  transform:translateX(-50%);
+  display:flex; align-items:center; gap:10px;
+  background:rgba(0,42,58,.88);
+  backdrop-filter:blur(8px);
+  padding:9px 20px; border-radius:40px;
+  z-index:100;
+}
+.ndot {
+  width:5px; height:5px; border-radius:50%;
+  background:rgba(254,249,244,.22);
+  cursor:pointer;
+  transition:all .25s ease;
+}
+.ndot.active {
+  background:var(--terra);
+  width:18px; border-radius:3px;
+}
+#nprev, #nnext {
+  background:none; border:none;
+  color:rgba(254,249,244,.45);
+  font-family:'Space Grotesk', sans-serif;
+  font-size:13px; cursor:pointer;
+  transition:color .2s;
+}
+#nprev:hover, #nnext:hover { color:var(--white); }
+#nctr {
+  font-family:'Space Grotesk', sans-serif;
+  font-size:10px; font-weight:500;
+  color:rgba(254,249,244,.35);
+  letter-spacing:.1em; min-width:32px;
+  text-align:right;
+}
+
+/* ─── Progress Bar ────────────────────────────── */
+.pbar {
+  position:fixed; top:0; left:0;
+  height:2px; background:var(--terra);
+  z-index:200; transition:width .4s ease;
+}
+
+/* ─── Edit Toolbar ───────────────────────────── */
+#edit-bar {
+  position:fixed; top:0; left:0; right:0;
+  height:48px;
+  background:var(--indigo);
+  display:none;
+  align-items:center;
+  gap:4px;
+  padding:0 20px;
+  z-index:300;
+  font-family:'Space Grotesk', sans-serif;
+  box-shadow:0 2px 12px rgba(0,42,58,.3);
+}
+#edit-bar.visible { display:flex; }
+
+.eb-label {
+  font-size:11px; font-weight:600;
+  letter-spacing:.15em; text-transform:uppercase;
+  color:rgba(254,249,244,.5);
+  margin-right:8px;
+}
+.eb-sep {
+  width:1px; height:20px;
+  background:rgba(254,249,244,.15);
+  margin:0 8px;
+}
+.eb-btn {
+  background:rgba(254,249,244,.08);
+  border:none;
+  color:var(--white);
+  font-family:'Space Grotesk', sans-serif;
+  font-size:13px; font-weight:600;
+  padding:5px 12px;
+  cursor:pointer;
+  border-radius:4px;
+  transition:background .15s;
+  line-height:1;
+}
+.eb-btn:hover { background:rgba(254,249,244,.18); }
+.eb-btn.active { background:var(--terra); }
+#eb-size {
+  font-size:12px; font-weight:500;
+  color:rgba(254,249,244,.55);
+  min-width:38px; text-align:center;
+}
+#eb-hint {
+  margin-left:auto;
+  font-size:11px; color:rgba(254,249,244,.3);
+  letter-spacing:.05em;
+}
+.eb-done {
+  background:var(--terra) !important;
+  margin-left:auto;
+  padding:5px 18px !important;
+}
+.eb-done:hover { opacity:.9; }
+
+/* Editable hover highlight */
+body.edit-mode [contenteditable="true"] {
+  cursor:text;
+  border-radius:2px;
+  transition:outline .1s;
+}
+body.edit-mode [contenteditable="true"]:hover {
+  outline:1px dashed rgba(229,68,38,.35);
+  outline-offset:2px;
+}
+body.edit-mode [contenteditable="true"]:focus {
+  outline:2px solid var(--terra);
+  outline-offset:2px;
+}
+
+/* Push content down when toolbar is visible */
+body.edit-mode .deck { padding-top:48px; height:calc(100vh - 48px); }
+body.edit-mode .slide { top:48px; }
+body.edit-mode .pbar  { top:48px; }
+
+/* Edit toggle in nav */
+#edit-toggle {
+  background:rgba(254,249,244,.1);
+  border:none;
+  color:rgba(254,249,244,.6);
+  font-family:'Space Grotesk', sans-serif;
+  font-size:11px; font-weight:600;
+  letter-spacing:.1em;
+  padding:4px 12px;
+  cursor:pointer;
+  border-radius:20px;
+  transition:all .2s;
+  margin-left:8px;
+}
+#edit-toggle:hover { background:rgba(254,249,244,.2); color:var(--white); }
+#edit-toggle.on { background:var(--terra); color:var(--white); }
+
+/* ══════════════════════════════════════════════
+   COVER
+══════════════════════════════════════════════ */
+#s1 { background:var(--terra); }
+#s1 .content-area {
+  background:transparent;
+  justify-content:center;
+  padding:64px 80px;
+}
+.cover-dots {
+  font-size:10px; letter-spacing:6px;
+  color:rgba(254,249,244,.35); margin-bottom:auto;
+}
+.cover-eyebrow {
+  font-family:'Space Grotesk', sans-serif;
+  font-size:12px; font-weight:600;
+  letter-spacing:.28em; text-transform:uppercase;
+  color:rgba(254,249,244,.5); margin-bottom:16px;
+}
+.cover-brand {
+  font-family:'Space Grotesk', sans-serif;
+  font-size:clamp(56px, 8vw, 96px);
+  font-weight:700; color:var(--white);
+  line-height:.95; letter-spacing:-.02em;
+  margin-bottom:12px;
+}
+.cover-brand-cn {
+  font-family:'Space Grotesk', sans-serif;
+  font-size:clamp(14px, 1.5vw, 18px);
+  font-weight:400; letter-spacing:.4em;
+  color:rgba(254,249,244,.55);
+  margin-bottom:36px;
+}
+.cover-divider {
+  width:40px; height:1.5px;
+  background:rgba(254,249,244,.4);
+  margin-bottom:28px;
+}
+.cover-tagline {
+  font-size:clamp(15px, 1.6vw, 18px);
+  color:rgba(254,249,244,.7);
+  line-height:1.8; max-width:560px;
+  font-weight:300; margin-bottom:52px;
+}
+.cover-meta { display:flex; gap:36px; }
+.cm-item .cm-lbl {
+  font-family:'Space Grotesk', sans-serif;
+  font-size:11px; font-weight:600; letter-spacing:.18em;
+  text-transform:uppercase;
+  color:rgba(254,249,244,.3); margin-bottom:4px;
+}
+.cm-item .cm-val {
+  font-size:15px; color:rgba(254,249,244,.65); font-weight:300;
+}
+.cover-deco {
+  position:absolute; right:72px; top:50%;
+  transform:translateY(-50%);
+  width:260px; height:260px;
+  border:1px solid rgba(254,249,244,.1);
+  border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+}
+.cover-deco::before {
+  content:'';
+  position:absolute;
+  width:180px; height:180px;
+  border:1px solid rgba(254,249,244,.15);
+  border-radius:50%;
+}
+.cover-48 {
+  font-family:'Space Grotesk', sans-serif;
+  font-size:72px; font-weight:700;
+  color:rgba(254,249,244,.07); letter-spacing:-.02em;
+}
+
+/* No left rail for cover */
+#s1 .rail { display:none; }
+
+/* Spinning ring on flywheel */
+@keyframes spin { from { transform:rotate(0); } to { transform:rotate(360deg); } }
+.spin-ring { transform-origin:center; animation:spin 28s linear infinite; }
+</style>
+</head>
+<body>
+
+<div class="pbar" id="pbar"></div>
+
+<div class="deck" id="deck">
+
+<!-- ══ 01 COVER ══════════════════════════════════════ -->
+<section class="slide active" id="s1">
+  <div class="content-area">
+    <div class="cover-dots">◆ ◆ ◆ ◆</div>
+    <div class="cover-eyebrow">Brand Strategy 2026</div>
+    <div class="cover-brand">LIYOUTIAN</div>
+    <div class="cover-brand-cn">李 有 甜</div>
+    <div class="cover-divider"></div>
+    <div class="cover-tagline">
+      4–5月品牌聲量 × 銷量推進策略<br>
+      以冰酥酪為聲量武器，拉人進店，帶動常態飲品消費<br>
+      單店日營收突破 23K 收支平衡線
+    </div>
+    <div class="cover-meta">
+      <div class="cm-item">
+        <div class="cm-lbl">Version</div>
+        <div class="cm-val">v3.0 — 2026.04.01</div>
+      </div>
+      <div class="cm-item">
+        <div class="cm-lbl">涵蓋門市</div>
+        <div class="cm-val">5 間直營門市</div>
+      </div>
+      <div class="cm-item">
+        <div class="cm-lbl">頁數</div>
+        <div class="cm-val">13 頁</div>
+      </div>
+    </div>
+  </div>
+  <div class="cover-deco">
+    <div class="cover-48">48</div>
+  </div>
+</section>
+
+<!-- ══ 02 數字基準 ════════════════════════════════════ -->
+<section class="slide" id="s2">
+  <div class="rail">
+    <div class="rail-dots">◆ ◆ ◆ ◆</div>
+    <div class="rail-section">財務基礎</div>
+    <div class="rail-brand">LIYOUTIAN</div>
+    <div class="rail-num">02 / 13</div>
+  </div>
+  <div class="content-area">
+    <div class="slide-label">Financial Baseline</div>
+    <div class="slide-title">數字基準與<span>核心命題</span></div>
+    <div class="rule"></div>
+    <div class="stat-row">
+      <div class="stat-box">
+        <div class="lbl">單店日營收（現況）</div>
+        <div class="val">8K – 15K</div>
+        <div class="sub">元 / 日</div>
+      </div>
+      <div class="stat-box accent">
+        <div class="lbl">收支平衡線</div>
+        <div class="val">23K</div>
+        <div class="sub">元 / 日（目標）</div>
+      </div>
+      <div class="stat-box">
+        <div class="lbl">每日缺口</div>
+        <div class="val">8K – 15K</div>
+        <div class="sub">元（需填補）</div>
+      </div>
+    </div>
+    <div class="two-col">
+      <div>
+        <h3>冰酥酪營收增量估算</h3>
+        <table>
+          <tbody>
+            <tr><td>冰酥酪銷售</td><td>100份 × 65元</td><td class="n">+6,500</td></tr>
+            <tr><td>飲品帶動（30%加購）</td><td>30杯 × 65元</td><td class="n">+1,950</td></tr>
+            <tr><td><strong>最樂觀日增營收</strong></td><td></td><td class="n" style="font-size:20px;color:var(--indigo)"><strong>8,450</strong></td></tr>
+          </tbody>
+        </table>
+        <div style="margin-top:10px;font-size:13px;color:var(--muted);line-height:1.65">
+          → 最差門市（8K）推至約 16.5K，仍有缺口<br>
+          → 較好門市（15K）有機會踩到平衡線
+        </div>
+      </div>
+      <div>
+        <h3>冰酥酪毛利貢獻</h3>
+        <table>
+          <tbody>
+            <tr><td>冰酥酪毛利 40%</td><td>6,500 × 40%</td><td class="n">+2,600</td></tr>
+            <tr><td>飲品帶動毛利 60%</td><td>1,950 × 60%</td><td class="n">+1,170</td></tr>
+            <tr><td><strong>合計日增毛利</strong></td><td></td><td class="n" style="font-size:20px;color:var(--indigo)"><strong>3,770</strong></td></tr>
+          </tbody>
+        </table>
+        <div class="callout" style="margin-top:14px">
+          <strong>核心命題</strong>：冰酥酪是聲量武器，不是直接救營收的核心產品。真正的財務槓桿在於到店人潮能否轉化為<strong>常態飲品消費</strong>。
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 03 行銷飛輪 ════════════════════════════════════ -->
+<section class="slide" id="s3">
+  <div class="rail">
+    <div class="rail-dots">◆ ◆ ◆ ◆</div>
+    <div class="rail-section">策略架構</div>
+    <div class="rail-brand">LIYOUTIAN</div>
+    <div class="rail-num">03 / 13</div>
+  </div>
+  <div class="content-area">
+    <div class="slide-label">Marketing Flywheel</div>
+    <div class="slide-title"><span>行銷飛輪</span>：從鋪陳到現象級銷售</div>
+    <div class="rule"></div>
+    <div class="fw-wrap">
+      <div class="fw-svg-area">
+        <svg width="200" height="200" viewBox="-100 -100 200 200">
+          <g class="spin-ring">
+            <circle cx="0" cy="0" r="96" fill="none" stroke="var(--rule)" stroke-width="1"/>
+            <circle cx="0" cy="-96" r="3" fill="var(--terra)"/>
+          </g>
+          <circle cx="0" cy="0" r="68" fill="none" stroke="var(--rule)" stroke-width=".5"/>
+          <!-- 5 nodes -->
+          <g font-family="Space Grotesk, sans-serif" font-size="8.5" fill="var(--indigo)" text-anchor="middle">
+            <!-- ① top -->
+            <circle cx="0" cy="-68" r="20" fill="var(--white)" stroke="var(--rule)" stroke-width="1"/>
+            <text x="0" y="-71" font-weight="700" font-size="9">① 鋪陳</text>
+            <text x="0" y="-61" fill="var(--muted)" font-size="8">W1–W2</text>
+            <!-- ② right-top -->
+            <circle cx="65" cy="-21" r="20" fill="var(--white)" stroke="var(--rule)" stroke-width="1"/>
+            <text x="65" y="-24" font-weight="700" font-size="9">② 蓄水</text>
+            <text x="65" y="-14" fill="var(--muted)" font-size="8">W3–W4</text>
+            <!-- ③ right-bottom — HIGHLIGHT -->
+            <circle cx="40" cy="59" r="20" fill="var(--terra)" stroke="var(--terra)" stroke-width="1"/>
+            <text x="40" y="56" font-weight="700" font-size="9" fill="var(--white)">③ 引爆</text>
+            <text x="40" y="66" fill="rgba(254,249,244,.7)" font-size="8">W5</text>
+            <!-- ④ left-bottom -->
+            <circle cx="-40" cy="59" r="20" fill="var(--white)" stroke="var(--rule)" stroke-width="1"/>
+            <text x="-40" y="56" font-weight="700" font-size="9">④ 轉換</text>
+            <text x="-40" y="66" fill="var(--muted)" font-size="8">W5–W8</text>
+            <!-- ⑤ left-top -->
+            <circle cx="-65" cy="-21" r="20" fill="var(--white)" stroke="var(--rule)" stroke-width="1"/>
+            <text x="-65" y="-24" font-weight="700" font-size="9">⑤ 沉澱</text>
+            <text x="-65" y="-14" fill="var(--muted)" font-size="8">W7+</text>
+          </g>
+          <!-- Center -->
+          <circle cx="0" cy="0" r="30" fill="var(--indigo)"/>
+          <text x="0" y="-5" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="700" fill="var(--white)" text-anchor="middle">飛輪</text>
+          <text x="0" y="9" font-family="Noto Sans TC, sans-serif" font-size="8" fill="rgba(254,249,244,.4)" text-anchor="middle">自轉</text>
+        </svg>
+      </div>
+      <div class="fw-list">
+        <div class="fw-step">
+          <div class="fw-badge">①</div>
+          <div>
+            <div class="fw-ttl">鋪陳期（W1–W2）——建立認知基礎</div>
+            <div class="fw-desc">在目標受眾心中植入「李有甜有新動作」的模糊印象。<br>關鍵：<strong style="color:var(--terra)">資訊不對稱感</strong>——讓一部分人知道多一點點，他們就會主動去告訴其他人。</div>
+          </div>
+        </div>
+        <div class="fw-step">
+          <div class="fw-badge">②</div>
+          <div>
+            <div class="fw-ttl">蓄水期（W3–W4）——累積期待與慾望</div>
+            <div class="fw-desc">從好奇轉為明確期待。關鍵：<strong style="color:var(--terra)">「買不到」的狀態本身就是內容</strong>，消費者在等待過程中會主動搜尋、討論、轉發。</div>
+          </div>
+        </div>
+        <div class="fw-step">
+          <div class="fw-badge terra">③</div>
+          <div>
+            <div class="fw-ttl">引爆期（W5）——集中釋放，製造現象</div>
+            <div class="fw-desc">關鍵：<strong style="color:var(--terra)">同步性</strong>——KOC、媒體、門市實況在同一週集中釋放。分散是「陸續有報導」，集中才是「現象」。</div>
+          </div>
+        </div>
+        <div class="fw-step">
+          <div class="fw-badge">④</div>
+          <div>
+            <div class="fw-ttl">轉換期（W5–W8）——聲量轉成錢</div>
+            <div class="fw-desc">三層轉換：聲量→到店 ／ 到店→加購飲品 ／ 首購→回購。最容易被忽視但最重要的一環。</div>
+          </div>
+        </div>
+        <div class="fw-step">
+          <div class="fw-badge">⑤</div>
+          <div>
+            <div class="fw-ttl">品牌資產沉澱（W7+）——話題品牌→文化品牌</div>
+            <div class="fw-desc">判斷標準：當你不發任何社群內容，Dcard 和 Threads 上仍然有人在討論李有甜，<strong style="color:var(--terra)">飛輪就已經在自轉了</strong>。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 04 時程 Phase 1 ════════════════════════════════ -->
+<section class="slide" id="s4">
+  <div class="rail">
+    <div class="rail-dots">◆ ◆ ◆ ◆</div>
+    <div class="rail-section">執行時程</div>
+    <div class="rail-brand">LIYOUTIAN</div>
+    <div class="rail-num">04 / 13</div>
+  </div>
+  <div class="content-area">
+    <div class="slide-label">Phase 1 — April</div>
+    <div class="slide-title">4月 <span>預熱蓄水期</span>（4/7–4/30）</div>
+    <div class="rule"></div>
+    <div class="scroll">
+      <div class="tl-hdr tl-row" style="border-bottom:1.5px solid var(--indigo)">
+        <div>週次</div><div>時間</div><div>主線任務</div><div style="text-align:right">重要節點</div>
+      </div>
+      <div class="tl-row">
+        <div class="tl-wk">W1</div>
+        <div class="tl-dt">4/7–4/13</div>
+        <div class="tl-tasks">
+          ① 冰酥酪配方定案加速推進<br>
+          ② 容器供應商確認＋下單打樣<br>
+          ③ <strong>冰酥酪命名定案</strong>（與開發時程同步，W2 預熱前必須定案）<br>
+          ④ KOC 名單篩選（美感生活線＋運動線）<br>
+          ⑤ 預熱素材企劃定稿　⑥ 美業合作店家名單篩選
+        </div>
+        <div class="tl-node">命名 deadline<br>容器打樣單<br>KOC shortlist</div>
+      </div>
+      <div class="tl-row">
+        <div class="tl-wk">W2</div>
+        <div class="tl-dt">4/14–4/20</div>
+        <div class="tl-tasks">
+          ① IG 懸念貼文上線（<span style="color:var(--terra);font-weight:500">鋪陳期啟動</span>）<br>
+          ② Threads 話題埋設：「如果米釀不是飲料，你覺得會變成什麼？」<br>
+          ③ 美業合作店家洽談（3-5 家）<br>
+          ④ KOC 邀約發出＋合作條件確認<br>
+          ⑤ 米釀 48 異業合作目標餐廳名單篩選
+        </div>
+        <div class="tl-node">首波社群內容上線<br>KOC 邀約進行中</div>
+      </div>
+      <div class="tl-row">
+        <div class="tl-wk">W3</div>
+        <div class="tl-dt">4/21–4/27</div>
+        <div class="tl-tasks">
+          ① IG 局部產品露出（<span style="color:var(--terra);font-weight:500">蓄水期啟動</span>）<br>
+          ② Dcard 首波素人文投放（美食板、女孩板）<br>
+          ③ 容器打樣確認<br>
+          ④ 異業合作餐廳初步接觸<br>
+          ⑤ KOC 素材開始產出
+        </div>
+        <div class="tl-node">容器定案</div>
+      </div>
+      <div class="tl-row" style="border-bottom:none">
+        <div class="tl-wk">W4</div>
+        <div class="tl-dt">4/28–5/4</div>
+        <div class="tl-tasks">
+          ① 正式產品照拍攝（容器到位後）<br>
+          ② 媒體稿件準備（台灣女生日常、妞星聞、LINE TODAY）<br>
+          ③ KOC 素材審稿＋廣告授權確認<br>
+          ④ 門市備貨與 SOP 訓練（含推薦話術考核）<br>
+          ⑤ <strong style="color:var(--terra)">Soft Launch（4/28–4/30，1 間門市）</strong>
+        </div>
+        <div class="tl-node" style="color:var(--terra)">Soft Launch 驗收<br>所有上市素材 ready</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 05 時程 Phase 2 ════════════════════════════════ -->
+<section class="slide" id="s5">
+  <div class="rail">
+    <div class="rail-dots">◆ ◆ ◆ ◆</div>
+    <div class="rail-section">執行時程</div>
+    <div class="rail-brand">LIYOUTIAN</div>
+    <div class="rail-num">05 / 13</div>
+  </div>
+  <div class="content-area">
+    <div class="slide-label">Phase 2 — May</div>
+    <div class="slide-title">5月 <span>上市引爆期</span>（5/5–5/31）</div>
+    <div class="rule"></div>
+    <div class="scroll">
+      <div class="tl-hdr tl-row" style="border-bottom:1.5px solid var(--indigo)">
+        <div>週次</div><div>時間</div><div>主線任務</div><div style="text-align:right">重要節點</div>
+      </div>
+      <div class="tl-row" style="background:rgba(229,68,38,.04)">
+        <div class="tl-wk">W5</div>
+        <div class="tl-dt">5/5–5/11</div>
+        <div class="tl-tasks">
+          ① 全門市同步開賣，每店每日限量 100 份<br>
+          ② KOC 內容集中釋出（美感生活線＋運動線同步）<br>
+          ③ 媒體稿件上線（台灣女生日常、妞星聞、LINE TODAY）<br>
+          ④ Dcard 第二波素人體驗文<br>
+          ⑤ IG 限動連發門市排隊、秒殺實況
+        </div>
+        <div class="tl-node" style="color:var(--terra)">【引爆週】<br>每日追蹤飲品帶動率<br>&lt;20% 立即調整</div>
+      </div>
+      <div class="tl-row">
+        <div class="tl-wk">W6</div>
+        <div class="tl-dt">5/12–5/18</div>
+        <div class="tl-tasks">
+          ① 視 W5 數據決定是否斷貨或維持 100 份<br>
+          ② 社群放大 FOMO 敘事（空杯架照、門市抱歉公告）<br>
+          ③ Dcard / Threads 持續回文經營<br>
+          ④ 負評監控閾值啟動（出現 3 篇以上炒作指控即切換話術）
+        </div>
+        <div class="tl-node">【飢餓週】<br>監控閾值 → 切換<br>「誠實增量」敘事</div>
+      </div>
+      <div class="tl-row" style="border-bottom:none">
+        <div class="tl-wk">W7–W8</div>
+        <div class="tl-dt">5/19–5/31</div>
+        <div class="tl-tasks">
+          ① 視情況加量至 120–150 份<br>
+          ② 美業合作正式上線（到店招待飲）<br>
+          ③ 米釀 48 首波餐廳聯名啟動<br>
+          ④ 5/25 成效覆盤，確認 6 月策略方向
+        </div>
+        <div class="tl-node">常態化營運<br>異業合作落地</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 06 冰酥酪產品策略 ══════════════════════════════ -->
+<section class="slide" id="s6">
+  <div class="rail">
+    <div class="rail-dots">◆ ◆ ◆ ◆</div>
+    <div class="rail-section">產品策略</div>
+    <div class="rail-brand">LIYOUTIAN</div>
+    <div class="rail-num">06 / 13</div>
+  </div>
+  <div class="content-area">
+    <div class="slide-label">Product Strategy</div>
+    <div class="slide-title"><span>冰酥酪</span>產品定義與容器設計</div>
+    <div class="rule"></div>
+    <div class="two-col">
+      <div>
+        <h3>Product Specs</h3>
+        <table>
+          <tbody>
+            <tr><td>本質</td><td>以米釀水製作的奶酪質地甜點</td></tr>
+            <tr><td>結構</td><td>分層杯：下層飲品基底｜上層冰酥酪＋配料</td></tr>
+            <tr><td>吃法</td><td>單吃冰酥酪 → 拍照 → 混入飲品一起喝</td></tr>
+            <tr><td>定價</td><td>55–70 元（單點）/ +35–45 元加購飲品</td></tr>
+            <tr><td>限量</td><td>每店每日 <strong>100 份</strong></td></tr>
+            <tr><td>毛利率</td><td>約 40%</td></tr>
+          </tbody>
+        </table>
+        <h3>容器時程</h3>
+        <table>
+          <tbody>
+            <tr><td>W1</td><td>確認供應商（找既有分層杯模具改 label，省 2–3 週）</td></tr>
+            <tr><td>W3</td><td>打樣到貨、確認</td></tr>
+            <tr><td>W4</td><td>首批量產交貨</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <h3>Container Design Principles</h3>
+        <ul class="blist">
+          <li><strong>層次可視化</strong>——透明杯體，讓飲品色澤與冰酥酪的分層一眼可見。消費者拿到手的第一反應必須是「想拍照」。</li>
+          <li><strong>拍照友善</strong>——單手可持、正面有品牌識別、側面能看到所有層次。自然光手持即可拍出好看的照片，不需要特殊角度。</li>
+          <li><strong>分隔結構</strong>——中間需有隔板或內杯，可選擇分開吃或混合。「拆開→混合」的過程影片比成品照更有傳播力。</li>
+          <li><strong>品牌露出</strong>——紙套或貼標需有 LIYOUTIAN logo ＋ 正式品名 ＋ 48 小時發酵意象。消費者拍照時品牌自然入鏡。</li>
+        </ul>
+        <div class="callout">
+          參考標的：RORA Greek Yogurt（紙套＋透明分層杯）、Erewhon Overnight Oats（大量陳列視覺）
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 07 稀缺策略 ════════════════════════════════════ -->
+<section class="slide" id="s7">
+  <div class="rail">
+    <div class="rail-dots">◆ ◆ ◆ ◆</div>
+    <div class="rail-section">產品策略</div>
+    <div class="rail-brand">LIYOUTIAN</div>
+    <div class="rail-num">07 / 13</div>
+  </div>
+  <div class="content-area">
+    <div class="slide-label">Scarcity Strategy</div>
+    <div class="slide-title">稀缺策略與<span>風險監控機制</span></div>
+    <div class="rule"></div>
+    <div class="two-col">
+      <div>
+        <h3>四階段稀缺操作</h3>
+        <table>
+          <thead><tr><th>階段</th><th>策略</th><th>目的</th></tr></thead>
+          <tbody>
+            <tr><td>W5（上市首週）</td><td>嚴格 100 份/日，售完不補</td><td>製造真實秒殺事實</td></tr>
+            <tr><td>W6</td><td>視 W5 數據決定是否刻意斷貨</td><td>避免數據未確認就主動操作</td></tr>
+            <tr><td>W7–W8</td><td>視情況加量至 120–150 份</td><td>釋放壓力，維持「限量」標籤</td></tr>
+            <tr><td>長期</td><td>每日限量作為常態</td><td>永遠不做到「隨到隨買」</td></tr>
+          </tbody>
+        </table>
+        <div class="callout" style="margin-top:16px">
+          v3 策略調整：W5 先用真實限量製造秒殺事實，W6 再依數據決定是否進一步操作斷貨——而非一開始就計畫刻意斷貨。台灣社群對人工製造稀缺的識別度已大幅提升。
+        </div>
+      </div>
+      <div>
+        <h3>風險監控閾值</h3>
+        <p style="font-size:12px;color:var(--muted);margin-bottom:12px">出現以下任一狀況，立即停止斷貨操作，切換「誠實增量」敘事：</p>
+        <ul class="blist">
+          <li>Dcard / Threads 出現 <strong style="color:var(--terra)">3 篇以上</strong>可信的「刻意炒作缺貨」指控貼文</li>
+          <li>3 天內累計負評佔總討論聲量超過 <strong style="color:var(--terra)">40%</strong></li>
+          <li>門市來客數比 W4 日均下降超過 <strong style="color:var(--terra)">15%</strong></li>
+        </ul>
+        <h3>切換話術範本</h3>
+        <div class="callout">
+          「我們聽到大家的聲音了——我們正在加速生產，從下週起每家門市每日增量至 XXX 份。謝謝你們的支持讓我們知道你們真的很想要。」<br><br>
+          <strong>語調原則</strong>：感謝先行、說明原因、給出具體承諾。不解釋、不辯解、不否認過去的限量操作。
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 08 聲量→銷量 ════════════════════════════════════ -->
+<section class="slide" id="s8">
+  <div class="rail">
+    <div class="rail-dots">◆ ◆ ◆ ◆</div>
+    <div class="rail-section">轉化邏輯</div>
+    <div class="rail-brand">LIYOUTIAN</div>
+    <div class="rail-num">08 / 13</div>
+  </div>
+  <div class="content-area">
+    <div class="slide-label">Conversion Mechanism</div>
+    <div class="slide-title">聲量 <span>→ 銷量</span>轉化機制</div>
+    <div class="rule"></div>
+    <div class="two-col">
+      <div>
+        <h3>轉化三要素</h3>
+        <div class="sblocks">
+          <div class="sblock active-line">
+            <div class="slbl">① 門市動線設計</div>
+            <div class="sdesc">取餐區與點單台動線連貫，不設獨立出口。桌卡立牌：「冰酥酪混入我們的 XX 飲品更好喝 →」視覺引導。菜單旁標示推薦搭配飲品。</div>
+          </div>
+          <div class="sblock active-line">
+            <div class="slbl">② 店員話術（W4 SOP 訓練考核）</div>
+            <div class="sdesc">「冰酥酪搭我們的（推薦飲品）一起喝超搭，要幫您加一杯嗎？只要 +XX 元。」<br>訓練重點：不是硬推，是自然帶入場景描述。</div>
+          </div>
+          <div class="sblock active-line">
+            <div class="slbl">③ POS 數據監控</div>
+            <div class="sdesc">帶動率 ≥30% 達標；20–29% 警示，觀察 3 天；&lt;20% 啟動話術 B 版本 ＋ IG 廣告追加「加購組合」曝光。</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <h3>轉化閉環</h3>
+        <div class="loop">
+          <div class="loop-item">
+            <div class="loop-arr">▲</div>
+            <div class="loop-txt"><strong>社群聲量</strong>——行銷飛輪持續運轉，拉人進店</div>
+          </div>
+          <div class="loop-item">
+            <div class="loop-arr">↓</div>
+            <div class="loop-txt"><strong>門市動線 ＋ 店員話術</strong>——進店後引導加購飲品</div>
+          </div>
+          <div class="loop-item">
+            <div class="loop-arr">↓</div>
+            <div class="loop-txt"><strong>POS 即時追蹤</strong>——數據回饋驅動即時調整</div>
+          </div>
+          <div class="loop-item">
+            <div class="loop-arr">↓</div>
+            <div class="loop-txt"><strong>單店日營收提升</strong>——逼近 23K 收支平衡線</div>
+          </div>
+          <div class="loop-item" style="border-bottom:none">
+            <div class="loop-arr" style="color:var(--gold)">↻</div>
+            <div class="loop-txt"><strong>消費者拍照打卡</strong>——UGC 回饋社群，飛輪再加速</div>
+          </div>
+        </div>
+        <div class="callout" style="margin-top:12px">
+          30% 帶動率為假設值，Soft Launch 2–3 天取得的數據為修正基準。
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 09 社群操作 ════════════════════════════════════ -->
+<section class="slide" id="s9">
+  <div class="rail">
+    <div class="rail-dots">◆ ◆ ◆ ◆</div>
+    <div class="rail-section">社群策略</div>
+    <div class="rail-brand">LIYOUTIAN</div>
+    <div class="rail-num">09 / 13</div>
+  </div>
+  <div class="content-area">
+    <div class="slide-label">Social Strategy</div>
+    <div class="slide-title">社群操作策略與 <span>FOMO 語言系統</span></div>
+    <div class="rule"></div>
+    <div class="two-col">
+      <div>
+        <h3>平台角色分工</h3>
+        <table>
+          <thead><tr><th>平台</th><th>角色</th><th>主要內容</th></tr></thead>
+          <tbody>
+            <tr><td><strong>IG</strong>（主陣地）</td><td>品牌形象＋視覺爆擊</td><td>產品美照、排隊實況、KOC 轉發</td></tr>
+            <tr><td><strong>Threads</strong></td><td>話題製造＋口碑擴散</td><td>輕量討論、品牌人設日常</td></tr>
+            <tr><td><strong>Dcard</strong></td><td>素人口碑＋FOMO 引擎</td><td>素人體驗文、排隊攻略</td></tr>
+          </tbody>
+        </table>
+        <h3>四階段節奏</h3>
+        <table>
+          <tbody>
+            <tr><td>懸念期（W2）</td><td>模糊輪廓照、食材特寫、製程片段</td></tr>
+            <tr><td>局部曝光（W3）</td><td>容器局部照、上市日期、限量份數</td></tr>
+            <tr><td>引爆（W5）</td><td>KOC 同步釋出＋媒體稿＋門市實況</td></tr>
+            <tr><td>FOMO 擴散（W6–W8）</td><td>空杯架、斷貨公告、UGC 放大</td></tr>
+          </tbody>
+        </table>
+        <div style="margin-top:12px;font-size:13px;color:var(--muted)">Dcard 每波 2–3 篇 ＋ 5–10 則回文 ／ 共三波（W3、W5、W6）</div>
+      </div>
+      <div>
+        <h3>FOMO Language System</h3>
+        <ul class="fomo-list">
+          <li>「還有人沒發現這個東西嗎？」</li>
+          <li>「今天又撲空了，到底要幾點去才買得到」</li>
+          <li>「朋友叫我一定要試，結果去了三次才買到⋯值得」</li>
+          <li>「原本以為就是一般飲料店的東西，結果完全不是」</li>
+          <li>「拜託不要太多人知道，我還想繼續買得到」</li>
+          <li>「有人知道哪間分店比較好買嗎？公館每次都沒了」</li>
+          <li>「第一次覺得排隊等一杯飲料值得」</li>
+        </ul>
+        <div class="callout" style="margin-top:14px">
+          <strong>核心原則</strong>：永遠不讓飛輪缺燃料。每當一輪話題開始降溫，下一輪燃料就要補上。
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 10 Soft Launch + KOC ══════════════════════════ -->
+<section class="slide" id="s10">
+  <div class="rail">
+    <div class="rail-dots">◆ ◆ ◆ ◆</div>
+    <div class="rail-section">上市 ／ KOC</div>
+    <div class="rail-brand">LIYOUTIAN</div>
+    <div class="rail-num">10 / 13</div>
+  </div>
+  <div class="content-area">
+    <div class="slide-label">Soft Launch + Creator Partnership</div>
+    <div class="slide-title"><span>Soft Launch</span> 驗收 ＋ KOC 雙產品線</div>
+    <div class="rule"></div>
+    <div class="two-col">
+      <div>
+        <h3>Soft Launch 驗收清單（4/28–4/30）</h3>
+        <p style="font-size:13px;color:var(--muted);margin-bottom:10px">1 間門市，不對外宣傳</p>
+        <ul class="ctable">
+          <li class="hdr"><span>驗收項目</span><span>合格標準</span><span>未達標應對</span></li>
+          <li><span>品質一致性</span><span>連續 3 批次符合標準</span><span>延後上市 5–7 天，重新校準製程</span></li>
+          <li><span>備料量控管</span><span>100 份售完前不斷料</span><span>調整前置備料時間</span></li>
+          <li><span>出餐熟悉度</span><span>平均 ≤ 90 秒 / 份</span><span>加強 SOP 訓練後再展開</span></li>
+          <li><span>飲品帶動數據</span><span>取得 2–3 天加購率樣本</span><span>作為 W5 比較基準</span></li>
+        </ul>
+        <div class="callout" style="margin-top:12px">
+          <strong>原則</strong>：Soft Launch 不通過，全面上市就不開。這是整個計畫最後一道品質防線。
+        </div>
+      </div>
+      <div>
+        <h3>雙產品線 × 雙 KOC 線</h3>
+        <div class="koc-card">
+          <div class="koc-lbl">產品線一</div>
+          <div class="koc-product">冰酥酪 · 美感生活線</div>
+          <div class="koc-body">美感、流行生活類創作者 · 3–5 位<br>場景：咖啡廳、生活空間、下午茶、開箱分層結構<br>Key message：「從沒想過飲料店可以做出這種東西」</div>
+        </div>
+        <div class="koc-card">
+          <div class="koc-lbl">產品線二</div>
+          <div class="koc-product">鮮米釀 · 運動生活線</div>
+          <div class="koc-body">運動生活 KOC（瑜伽 ／ 單車 ／ 慢跑）· 3–5 位<br>場景：運動後補給、晨間出發前的小確幸<br>Key message：「運動後最想來一杯的東西變了」</div>
+        </div>
+        <div class="koc-card dark">
+          <div class="koc-lbl">跨線背書</div>
+          <div class="koc-product">營養師 · 信任錨點</div>
+          <div class="koc-body">1–2 位 · 以「發酵營養知識分享」角度呈現，避免觸及食品廣告法療效宣稱紅線</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 11 媒體策略 ════════════════════════════════════ -->
+<section class="slide" id="s11">
+  <div class="rail">
+    <div class="rail-dots">◆ ◆ ◆ ◆</div>
+    <div class="rail-section">媒體策略</div>
+    <div class="rail-brand">LIYOUTIAN</div>
+    <div class="rail-num">11 / 13</div>
+  </div>
+  <div class="content-area">
+    <div class="slide-label">Media Strategy + Budget</div>
+    <div class="slide-title">媒體投稿與<span>預算配置</span></div>
+    <div class="rule"></div>
+    <div class="two-col">
+      <div>
+        <h3>付費媒體配置（已確認 40 萬）</h3>
+        <div class="brow">
+          <div class="sdot s-ok"></div>
+          <div class="blbl">台灣女生日常 × 1 篇</div>
+          <div class="bamt">7 萬</div>
+          <div class="bnote">IG 受眾精準</div>
+        </div>
+        <div class="brow">
+          <div class="sdot s-ok"></div>
+          <div class="blbl">妞星聞 × 1 篇</div>
+          <div class="bamt">3 萬</div>
+          <div class="bnote">大眾女性受眾</div>
+        </div>
+        <div class="brow">
+          <div class="sdot s-ok"></div>
+          <div class="blbl">LINE TODAY × 2 則（上市＋斷貨話題）</div>
+          <div class="bamt">8 萬</div>
+          <div class="bnote">觸及非社群用戶</div>
+        </div>
+        <div class="brow">
+          <div class="sdot s-ok"></div>
+          <div class="blbl">彈性配置（視聲量表現追加渠道）</div>
+          <div class="bamt">22 萬</div>
+          <div class="bnote">已確認</div>
+        </div>
+        <div class="brow">
+          <div></div>
+          <div class="blbl"><strong>媒體小計</strong></div>
+          <div class="bamt" style="font-size:20px">40 萬</div>
+          <div class="bnote" style="color:var(--gold)">✓ 確認</div>
+        </div>
+
+        <h3>IG 廣告投放配比</h3>
+        <table>
+          <tbody>
+            <tr><td>預熱期貼文加速</td><td style="color:var(--terra);font-weight:600;font-family:'Space Grotesk',sans-serif">30%</td><td>觸及擴大、製造好奇心</td></tr>
+            <tr><td>上市週轉換</td><td style="color:var(--terra);font-weight:600;font-family:'Space Grotesk',sans-serif">50%</td><td>門市導流、限量倒數</td></tr>
+            <tr><td>UGC 再行銷</td><td style="color:var(--terra);font-weight:600;font-family:'Space Grotesk',sans-serif">20%</td><td>放大消費者自發內容</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <h3>建議追加預算</h3>
+        <div class="brow">
+          <div class="sdot s-warn"></div>
+          <div class="blbl">KOC 合作（內容費＋廣告授權）</div>
+          <div class="bamt">10–20 萬</div>
+          <div class="bnote" style="color:var(--terra)">建議必要</div>
+        </div>
+        <div class="brow">
+          <div class="sdot s-pend"></div>
+          <div class="blbl">Dcard ／ 社群操作</div>
+          <div class="bamt">3–5 萬</div>
+          <div class="bnote">待確認</div>
+        </div>
+        <div class="brow">
+          <div class="sdot s-pend"></div>
+          <div class="blbl">IG 廣告投放</div>
+          <div class="bamt">5–10 萬</div>
+          <div class="bnote">待確認</div>
+        </div>
+        <div class="brow">
+          <div></div>
+          <div class="blbl"><strong>合計預估</strong></div>
+          <div class="bamt" style="font-size:20px">58–75 萬</div>
+          <div></div>
+        </div>
+
+        <div class="callout" style="margin-top:16px">
+          KOC 合作採<strong>「內容費＋廣告授權分拆」</strong>模式：先支付內容費產出素材，確認品質後再談授權。A/B 測試後找出表現最好的 2–3 支集中投放。
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 12 美業 + 米釀48 ══════════════════════════════ -->
+<section class="slide" id="s12">
+  <div class="rail">
+    <div class="rail-dots">◆ ◆ ◆ ◆</div>
+    <div class="rail-section">異業合作</div>
+    <div class="rail-brand">LIYOUTIAN</div>
+    <div class="rail-num">12 / 13</div>
+  </div>
+  <div class="content-area">
+    <div class="slide-label">Partnership Strategy</div>
+    <div class="slide-title">美業合作 ＋ <span>米釀48</span> 創意企劃</div>
+    <div class="rule"></div>
+    <div class="two-col">
+      <div>
+        <h3>美業合作 三階推進</h3>
+        <div class="sblocks">
+          <div class="sblock active-line">
+            <div class="slbl">Phase 1 — 快速落地（W7 上線）</div>
+            <div class="sdesc"><strong>到店招待飲</strong>：合作店進貨米釀飲，作為客戶等候/術後招待。李有甜提供品牌立牌與小卡。對方可拍「客人專屬招待」作為自己的社群內容。</div>
+          </div>
+          <div class="sblock active-line">
+            <div class="slbl">Phase 2 — 互導流量（5月同步）</div>
+            <div class="sdesc"><strong>體驗券互推</strong>：李有甜消費滿額 → 送合作美業折扣；美業消費 → 送李有甜兌換券。雙方社群互推。</div>
+          </div>
+          <div class="sblock">
+            <div class="slbl" style="color:var(--muted)">Phase 3 — 深度合作（6月視成效）</div>
+            <div class="sdesc"><strong>米釀美肌主題日</strong>：「從裡到外的發酵保養」主題日，社群包裝為「發酵美學」概念。</div>
+          </div>
+        </div>
+        <div style="margin-top:10px;font-size:13px;color:var(--muted)">篩選條件：門市周邊 500m 內、IG 視覺品質不差、客群 25–35 歲女性</div>
+      </div>
+      <div>
+        <h3>米釀48 創意企劃 IP</h3>
+        <p style="font-size:13px;line-height:1.75;color:var(--indigo);margin-bottom:16px">以「48 小時發酵」為核心符號，邀請不同領域的創作者、餐廳、品牌用米釀做創作。<br><strong>目標：讓李有甜從飲料品牌升級為「發酵文化品牌」。</strong></p>
+        <h3>餐廳聯名形式</h3>
+        <table>
+          <tbody>
+            <tr><td>聯名菜單</td><td>餐廳用米釀入菜，推出 1–2 道限定料理</td></tr>
+            <tr><td>48 限定企劃</td><td>邀請主廚用 48 小時為概念創作料理</td></tr>
+            <tr><td>甜點店合作</td><td>米釀作為甜點基底（蛋糕、冰淇淋、慕斯）</td></tr>
+          </tbody>
+        </table>
+        <h3>長期 IP 形式</h3>
+        <ul class="blist">
+          <li>「米釀48 挑戰」——邀請 5 位主廚各用米釀創作一道菜，社群票選</li>
+          <li>「米釀48 聯名系列」——每季與一個品牌推出限定產品</li>
+          <li>「米釀48 Lab」——開放消費者報名米釀入菜體驗工作坊</li>
+        </ul>
+        <div style="margin-top:10px;font-size:13px;color:var(--muted)">4–5 月主要任務：篩選名單、建立關係、確認首波合作對象（目標 1–2 家，6 月首波聯名上線）</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 13 成功指標 + 風險 ══════════════════════════════ -->
+<section class="slide" id="s13">
+  <div class="rail">
+    <div class="rail-dots">◆ ◆ ◆ ◆</div>
+    <div class="rail-section">指標 ／ 風險</div>
+    <div class="rail-brand">LIYOUTIAN</div>
+    <div class="rail-num">13 / 13</div>
+  </div>
+  <div class="content-area">
+    <div class="slide-label">KPIs + Risk Management</div>
+    <div class="slide-title">成功指標與<span>風險應對</span></div>
+    <div class="rule"></div>
+    <div class="two-col">
+      <div>
+        <h3>聲量指標（4–5 月）</h3>
+        <table>
+          <thead><tr><th>指標</th><th>目標</th><th>衡量方式</th></tr></thead>
+          <tbody>
+            <tr><td>IG 追蹤成長</td><td>+15–20%</td><td>IG 後台</td></tr>
+            <tr><td>IG 貼文互動率</td><td>平均 3–5%</td><td>IG Insights</td></tr>
+            <tr><td>Dcard 討論串</td><td>累計 10+ 篇（含自發）</td><td>搜尋監測</td></tr>
+            <tr><td>媒體報導</td><td>4+ 篇</td><td>媒體露出追蹤</td></tr>
+            <tr><td>Google 搜尋量</td><td>「冰酥酪」從 0 → 有搜尋量</td><td>Search Console</td></tr>
+          </tbody>
+        </table>
+        <h3>營收指標（5 月上市後）</h3>
+        <table>
+          <thead><tr><th>指標</th><th>目標</th><th>警示線</th></tr></thead>
+          <tbody>
+            <tr><td>冰酥酪日銷量</td><td>5 店合計 400+ 份</td><td style="color:var(--terra)">&lt;200 份 → 檢討</td></tr>
+            <tr><td>飲品帶動率</td><td>30%+</td><td style="color:var(--terra)">&lt;20% → 立即調整</td></tr>
+            <tr><td>單店日營收</td><td>18K–23K+</td><td>—</td></tr>
+            <tr><td>新客佔比</td><td>冰酥酪買者 40%+ 為新客</td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <h3>主要風險應對</h3>
+        <div class="scroll">
+          <div class="risk-row" style="border-bottom:1.5px solid var(--indigo);padding-bottom:7px">
+            <div style="font-family:'Space Grotesk',sans-serif;font-size:11px;font-weight:600;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)">風險</div>
+            <div style="font-family:'Space Grotesk',sans-serif;font-size:11px;font-weight:600;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)">影響</div>
+            <div style="font-family:'Space Grotesk',sans-serif;font-size:11px;font-weight:600;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);text-align:right">應對方案</div>
+          </div>
+          <div class="risk-row"><div class="risk-lbl">容器打樣延遲</div><div class="risk-effect">上市時程後延</div><div style="font-size:13px;text-align:right">預留 1 週 buffer；預熱期用懸念手法避開成品照需求</div></div>
+          <div class="risk-row"><div class="risk-lbl">配方研發卡關</div><div class="risk-effect">無法如期上市</div><div style="font-size:13px;text-align:right">W2 設 go/no-go，無法定案則調整為 5 月下旬上市</div></div>
+          <div class="risk-row"><div class="risk-lbl">Soft Launch 未達標</div><div class="risk-effect">全面上市延後</div><div style="font-size:13px;text-align:right">依驗收清單判斷，延後 5–7 天重新測試</div></div>
+          <div class="risk-row"><div class="risk-lbl">飢餓行銷被點破</div><div class="risk-effect">品牌誠信受損</div><div style="font-size:13px;text-align:right">監控閾值觸發 → 切換「誠實增量」敘事</div></div>
+          <div class="risk-row"><div class="risk-lbl">飲品帶動率低迷</div><div class="risk-effect">財務核心假設失效</div><div style="font-size:13px;text-align:right">話術 B 版本 ＋ 動線調整 ＋ 追加 IG 廣告「加購組合」</div></div>
+          <div class="risk-row"><div class="risk-lbl">首週銷量不如預期</div><div class="risk-effect">秒殺事實無法成立</div><div style="font-size:13px;text-align:right">縮小供貨門市至 2–3 間最旺店，集中製造排隊感</div></div>
+          <div class="risk-row" style="border-bottom:none"><div class="risk-lbl">負面聲量失控</div><div class="risk-effect">品牌形象受損</div><div style="font-size:13px;text-align:right">預先準備回應 SOP，統一語調：「感謝支持，正在努力增量」</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</div><!-- /deck -->
+
+<!-- Edit toolbar -->
+<div id="edit-bar">
+  <span class="eb-label">◆ 編輯中</span>
+  <div class="eb-sep"></div>
+  <button class="eb-btn" id="eb-dn" title="縮小文字 (Cmd+[)">A−</button>
+  <span id="eb-size">—</span>
+  <button class="eb-btn" id="eb-up" title="放大文字 (Cmd+])">A+</button>
+  <div class="eb-sep"></div>
+  <button class="eb-btn" id="eb-bold" title="粗體 (Cmd+B)"><strong>B</strong></button>
+  <span class="eb-hint">點擊文字選取後即可直接輸入；Cmd+[ / ] 調整大小</span>
+  <button class="eb-btn eb-done" id="eb-done">完成編輯</button>
+</div>
+
+<div id="nav">
+  <button id="nprev">←</button>
+  <div id="dots"></div>
+  <button id="nnext">→</button>
+  <span id="nctr">01 / 13</span>
+  <button id="edit-toggle" title="切換編輯模式">✎ 編輯</button>
+</div>
+
+<script>
+const slides = Array.from(document.querySelectorAll('.slide'));
+const total  = slides.length;
+let cur = 0;
+
+const dotsWrap = document.getElementById('dots');
+slides.forEach((_, i) => {
+  const d = document.createElement('button');
+  d.className = 'ndot' + (i === 0 ? ' active' : '');
+  d.addEventListener('click', () => go(i));
+  dotsWrap.appendChild(d);
+});
+
+function go(n) {
+  slides[cur].classList.remove('active');
+  dotsWrap.children[cur].classList.remove('active');
+  cur = Math.max(0, Math.min(total - 1, n));
+  slides[cur].classList.add('active');
+  dotsWrap.children[cur].classList.add('active');
+  document.getElementById('nctr').textContent =
+    String(cur + 1).padStart(2,'0') + ' / ' + String(total).padStart(2,'0');
+  document.getElementById('pbar').style.width =
+    ((cur + 1) / total * 100) + '%';
+}
+
+document.getElementById('nprev').addEventListener('click', () => go(cur - 1));
+document.getElementById('nnext').addEventListener('click', () => go(cur + 1));
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight' || e.key === 'ArrowDown') go(cur + 1);
+  if (e.key === 'ArrowLeft'  || e.key === 'ArrowUp')   go(cur - 1);
+});
+
+let tx = null;
+document.addEventListener('touchstart', e => { tx = e.touches[0].clientX; });
+document.addEventListener('touchend', e => {
+  if (tx === null) return;
+  const dx = tx - e.changedTouches[0].clientX;
+  if (Math.abs(dx) > 50) go(dx > 0 ? cur + 1 : cur - 1);
+  tx = null;
+});
+
+document.getElementById('pbar').style.width = (1 / total * 100) + '%';
+
+/* ─── Edit Mode ─────────────────────────────── */
+const EDITABLE = [
+  '.slide-title', 'h3', '.slide-label',
+  'p', 'td', 'th',
+  '.fw-ttl', '.fw-desc',
+  '.tl-tasks', '.tl-node', '.tl-dt', '.tl-wk',
+  '.callout', '.sdesc', '.koc-body', '.koc-product', '.koc-lbl',
+  '.loop-txt', '.brow .blbl', '.brow .bamt', '.brow .bnote',
+  '.stat-box .val', '.stat-box .lbl', '.stat-box .sub',
+  '.blist li', '.fomo-list li', '.ctable li:not(.hdr)',
+  '.risk-lbl', '.risk-effect',
+  '.cover-brand', '.cover-tagline', '.cover-brand-cn',
+  '.cover-eyebrow', '.cm-item .cm-val',
+  '.tl-hdr > div', '.rail-section'
+].join(',');
+
+let editMode = false;
+let focusedEl = null;
+
+function getElSize(el) {
+  return parseFloat(window.getComputedStyle(el).fontSize);
+}
+
+function updateSizeDisplay() {
+  const el = focusedEl;
+  if (!el) { document.getElementById('eb-size').textContent = '—'; return; }
+  document.getElementById('eb-size').textContent = Math.round(getElSize(el)) + 'px';
+}
+
+function onFocus(e) {
+  focusedEl = e.currentTarget;
+  updateSizeDisplay();
+}
+
+function enterEdit() {
+  editMode = true;
+  document.body.classList.add('edit-mode');
+  document.getElementById('edit-bar').classList.add('visible');
+  document.getElementById('edit-toggle').classList.add('on');
+  document.getElementById('edit-toggle').textContent = '✎ 編輯中';
+
+  document.querySelectorAll(EDITABLE).forEach(el => {
+    el.contentEditable = 'true';
+    el.addEventListener('focus', onFocus);
+    el.addEventListener('click', onFocus);
+    el.addEventListener('input', updateSizeDisplay);
+  });
+}
+
+function exitEdit() {
+  editMode = false;
+  document.body.classList.remove('edit-mode');
+  document.getElementById('edit-bar').classList.remove('visible');
+  document.getElementById('edit-toggle').classList.remove('on');
+  document.getElementById('edit-toggle').textContent = '✎ 編輯';
+  focusedEl = null;
+
+  document.querySelectorAll(EDITABLE).forEach(el => {
+    el.contentEditable = 'false';
+    el.removeEventListener('focus', onFocus);
+    el.removeEventListener('click', onFocus);
+    el.removeEventListener('input', updateSizeDisplay);
+  });
+}
+
+function changeSize(delta) {
+  const el = focusedEl;
+  if (!el) return;
+  const cur = getElSize(el);
+  el.style.fontSize = Math.max(8, cur + delta) + 'px';
+  updateSizeDisplay();
+}
+
+document.getElementById('edit-toggle').addEventListener('click', () => {
+  editMode ? exitEdit() : enterEdit();
+});
+document.getElementById('eb-done').addEventListener('click', exitEdit);
+document.getElementById('eb-up').addEventListener('click', () => changeSize(1));
+document.getElementById('eb-dn').addEventListener('click', () => changeSize(-1));
+document.getElementById('eb-bold').addEventListener('click', () => {
+  if (!focusedEl) return;
+  const w = window.getComputedStyle(focusedEl).fontWeight;
+  focusedEl.style.fontWeight = (parseInt(w) >= 600) ? '300' : '700';
+  document.getElementById('eb-bold').classList.toggle('active',
+    parseInt(window.getComputedStyle(focusedEl).fontWeight) >= 600);
+});
+
+// Keyboard shortcuts in edit mode
+document.addEventListener('keydown', e => {
+  if (!editMode) return;
+  if ((e.metaKey || e.ctrlKey) && e.key === ']') { e.preventDefault(); changeSize(1); }
+  if ((e.metaKey || e.ctrlKey) && e.key === '[') { e.preventDefault(); changeSize(-1); }
+  // block arrow key slide navigation in edit mode
+  if (['ArrowRight','ArrowLeft','ArrowUp','ArrowDown'].includes(e.key) &&
+      document.activeElement && document.activeElement.contentEditable === 'true') {
+    e.stopImmediatePropagation();
+  }
+}, true);
+</script>
+</body>
+</html>
