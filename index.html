@@ -1431,7 +1431,9 @@ body.edit-mode .pbar  { top:48px; }
   <div class="eb-sep"></div>
   <button class="eb-btn" id="eb-bold" title="粗體 (Cmd+B)"><strong>B</strong></button>
   <span class="eb-hint">點擊文字選取後即可直接輸入；Cmd+[ / ] 調整大小</span>
-  <button class="eb-btn eb-done" id="eb-done">完成編輯</button>
+  <button class="eb-btn" id="eb-download" title="下載目前編輯版本">↓ 下載</button>
+<button class="eb-btn" id="eb-reset" title="清除所有編輯，還原原始版本" style="opacity:.45">↺ 還原</button>
+<button class="eb-btn eb-done" id="eb-done">完成編輯</button>
 </div>
 
 <div id="nav">
@@ -1563,15 +1565,97 @@ document.getElementById('edit-toggle').addEventListener('click', () => {
   editMode ? exitEdit() : enterEdit();
 });
 document.getElementById('eb-done').addEventListener('click', exitEdit);
-document.getElementById('eb-up').addEventListener('click', () => changeSize(1));
-document.getElementById('eb-dn').addEventListener('click', () => changeSize(-1));
+document.getElementById('eb-up').addEventListener('click', () => { changeSize(1); saveEdits(); });
+document.getElementById('eb-dn').addEventListener('click', () => { changeSize(-1); saveEdits(); });
 document.getElementById('eb-bold').addEventListener('click', () => {
   if (!focusedEl) return;
   const w = window.getComputedStyle(focusedEl).fontWeight;
   focusedEl.style.fontWeight = (parseInt(w) >= 600) ? '300' : '700';
   document.getElementById('eb-bold').classList.toggle('active',
     parseInt(window.getComputedStyle(focusedEl).fontWeight) >= 600);
+  saveEdits();
 });
+
+/* ─── Persistence ───────────────────────────── */
+const SAVE_KEY = 'liyoutian_strategy_v3';
+
+// Assign stable IDs to all editable elements
+document.querySelectorAll(EDITABLE).forEach((el, i) => {
+  el.dataset.eid = 'e' + i;
+});
+
+function saveEdits() {
+  const data = {};
+  document.querySelectorAll('[data-eid]').forEach(el => {
+    data[el.dataset.eid] = {
+      html: el.innerHTML,
+      fontSize: el.style.fontSize || '',
+      fontWeight: el.style.fontWeight || ''
+    };
+  });
+  localStorage.setItem(SAVE_KEY, JSON.stringify(data));
+  // Flash save indicator
+  const lbl = document.querySelector('.eb-label');
+  if (lbl) { lbl.textContent = '◆ 已儲存'; setTimeout(() => { lbl.textContent = '◆ 編輯中'; }, 1200); }
+}
+
+function loadEdits() {
+  const raw = localStorage.getItem(SAVE_KEY);
+  if (!raw) return;
+  try {
+    const data = JSON.parse(raw);
+    document.querySelectorAll('[data-eid]').forEach(el => {
+      const d = data[el.dataset.eid];
+      if (!d) return;
+      if (d.html !== undefined) el.innerHTML = d.html;
+      if (d.fontSize) el.style.fontSize = d.fontSize;
+      if (d.fontWeight) el.style.fontWeight = d.fontWeight;
+    });
+  } catch(e) {}
+}
+
+// Auto-save debounced on every edit
+let saveTimer;
+document.addEventListener('input', () => {
+  if (!editMode) return;
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(saveEdits, 600);
+});
+
+// Also save on font-size / bold changes
+const origChangeSize = changeSize;
+// (patched below after changeSize is defined - see patch)
+
+function downloadHTML() {
+  // Temporarily remove contenteditable before export
+  const wasEdit = editMode;
+  if (wasEdit) exitEdit();
+
+  const html = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+  const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+  const url  = URL.createObjectURL(blob);
+  const a    = document.createElement('a');
+  a.href     = url;
+  a.download = '李有甜_4-5月策略簡報.html';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+
+  if (wasEdit) enterEdit();
+}
+
+function resetEdits() {
+  if (!confirm('確定要還原所有編輯嗎？這個動作無法復原。')) return;
+  localStorage.removeItem(SAVE_KEY);
+  location.reload();
+}
+
+// Load saved edits on startup
+loadEdits();
+
+document.getElementById('eb-download').addEventListener('click', downloadHTML);
+document.getElementById('eb-reset').addEventListener('click', resetEdits);
 
 // Keyboard shortcuts in edit mode
 document.addEventListener('keydown', e => {
